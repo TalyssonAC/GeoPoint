@@ -53,9 +53,9 @@ O projeto está dividido em duas aplicações:
 ```text
 G2/
 ├── README.md
-├── GeoPoint/
+├── GeoPoint API/
 │   └── Backend Spring Boot
-└── geopontos/
+└── GeoPoint Front/
     └── Frontend React
 ```
 
