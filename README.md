@@ -1,16 +1,106 @@
-# React + Vite
+# GeoPoint — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interface web do projeto GeoPoint, desenvolvida em React, que permite visualizar e gerenciar pontos geográficos por meio de um mapa interativo e de uma interface de cadastro, consulta, edição e exclusão.
 
-Currently, two official plugins are available:
+## Tecnologias utilizadas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React
+- JavaScript
+- Vite
+- React Router DOM
+- Leaflet
+- React Leaflet
+- OpenStreetMap
+- CSS
 
-## React Compiler
+## Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Login demonstrativo.
+- Cadastro demonstrativo de usuário.
+- Visualização dos pontos geográficos em mapa interativo.
+- Exibição de marcadores no mapa.
+- Cadastro de novos pontos.
+- Consulta de detalhes dos pontos cadastrados.
+- Edição de pontos.
+- Exclusão de pontos.
+- Listagem de pontos em tabela.
+- Filtro de pontos por nome.
 
-## Expanding the Oxlint configuration
+## Estrutura do projeto
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```text
+geopontos/
+├── public/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── services/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── global.css
+│   └── main.jsx
+├── package.json
+└── README.md
+```
+
+## Requisitos
+
+- Node.js
+- npm
+- Backend GeoPoint em execução
+
+## Instalação
+
+Clone o repositório e entre na pasta do projeto.
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+## Executando a aplicação
+
+Inicie o servidor de desenvolvimento:
+
+```bash
+npm run dev
+```
+
+O frontend estará disponível em:
+
+`http://localhost:5173`
+
+## Integração com Backend
+
+O frontend utiliza a API REST do GeoPoint para realizar operações de cadastro, consulta, atualização e exclusão de pontos geográficos.
+
+API local:
+
+`http://localhost:8080`
+
+## Login demonstrativo
+
+O sistema possui uma tela de login simulada para demonstração da interface.
+
+Credenciais:
+
+- **E-mail:** `batata@gmail.com`
+- **Senha:** `1234`
+
+O cadastro de usuário também é demonstrativo e não utiliza autenticação real ou persistência de contas no Backend.
+
+## Capturas de tela
+
+Adicionar capturas de tela das principais funcionalidades:
+
+- Tela de login.
+- Tela de cadastro de usuário.
+- Mapa principal com os pontos cadastrados.
+- Cadastro de ponto.
+- Listagem e filtro de pontos.
+- Tela de detalhes.
+- Tela de edição.
+
+## Desenvolvedor
+- Talysson da costa

@@ -1,34 +1,29 @@
 
-import { NavLink } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 
 function Navbar() {
+  const navigate = useNavigate()
+
+  function sair() {
+    localStorage.removeItem('geopoint autenticado')
+    navigate('/login')
+  }
+
   return (
-    <nav className="navbar">
+    <header className="navbar">
       <div className="navbar-logo">
-        GeoPontos
+        GeoPoint
       </div>
 
-      <div className="navbar-links">
-        <NavLink
-          to="/pontos"
-          className={({ isActive }) =>
-            isActive ? 'nav-link active' : 'nav-link'
-          }
-          end
-        >
-          Pontos
-        </NavLink>
-
-        <NavLink
-          to="/pontos/novo"
-          className={({ isActive }) =>
-            isActive ? 'nav-link active' : 'nav-link'
-          }
-        >
-          Novo Ponto
-        </NavLink>
-      </div>
-    </nav>
+      <button
+        type="button"
+        className="navbar-sair"
+        onClick={sair}
+        aria-label="Sair"
+      >
+        ×
+      </button>
+    </header>
   )
 }
 
