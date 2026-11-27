@@ -17,8 +17,8 @@ function FormPonto({ pontoInicial, onSalvar, salvando, modo }) {
       setForm({
         name: pontoInicial.name ?? '',
         description: pontoInicial.description ?? '',
-        latitude: pontoInicial.latitude ?? '',
-        longitude: pontoInicial.longitude ?? '',
+        latitude: String(pontoInicial.latitude ?? ''),
+        longitude: String(pontoInicial.longitude ?? ''),
       })
     }
   }, [pontoInicial])
@@ -36,28 +36,33 @@ function FormPonto({ pontoInicial, onSalvar, salvando, modo }) {
     event.preventDefault()
     setErro('')
 
-    if (!form.name.trim()) {
+    const nome = String(form.name).trim()
+    const descricao = String(form.description).trim()
+    const latitudeTexto = String(form.latitude).trim()
+    const longitudeTexto = String(form.longitude).trim()
+
+    if (!nome) {
       setErro('O nome do ponto é obrigatório.')
       return
     }
 
-    if (form.name.trim().length > 100) {
+    if (nome.length > 100) {
       setErro('O nome deve ter no máximo 100 caracteres.')
       return
     }
 
-    if (form.description.length > 255) {
+    if (descricao.length > 255) {
       setErro('A descrição deve ter no máximo 255 caracteres.')
       return
     }
 
-    if (form.latitude.trim() === '' || form.longitude.trim() === '') {
+    if (latitudeTexto === '' || longitudeTexto === '') {
       setErro('Latitude e longitude são obrigatórias.')
       return
     }
 
-    const latitude = Number(form.latitude)
-    const longitude = Number(form.longitude)
+    const latitude = Number(latitudeTexto)
+    const longitude = Number(longitudeTexto)
 
     if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90) {
       setErro('A latitude deve estar entre -90 e 90.')
@@ -70,8 +75,8 @@ function FormPonto({ pontoInicial, onSalvar, salvando, modo }) {
     }
 
     await onSalvar({
-      name: form.name.trim(),
-      description: form.description.trim(),
+      name: nome,
+      description: descricao,
       latitude,
       longitude,
     })
